@@ -1,0 +1,21 @@
+project:
+  name: "A-Share Stock Prediction"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  stock_codes: 
+    - "sh000001" # 上证指数
+    - "sz399001" # 深证成指
+  start_date: "20150101"
+  end_date: "20231231"
+  train_ratio: 0.8
+
+features:
+  window_length: 20  # 技术指标窗口长度
+
+model:
+  threshold_down: -0.005 # 下跌阈值 (< -0.5%)
+  threshold_up: 0.005    # 上涨阈值 (> 0.5%)
+  sequence_length: 30    # LSTM/Transformer序列长度
+  save_dir: "models"     # 模型保存路径
