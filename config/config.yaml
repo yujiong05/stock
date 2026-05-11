@@ -82,6 +82,26 @@ models:
     scaler_path: "models/lstm_scaler.pkl"
     feature_list_path: "models/lstm_features.json"
     metrics_path: "models/lstm_metrics.json"
-    predictions_path: "data/processed/lstm_predictions.csv"
     training_curve_path: "figures/lstm_training_curve.png"
+    confusion_matrix_path: "figures/lstm_confusion_matrix.png"
+
+  lstm_tuned:
+    sequence_length: 30
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+    batch_size: 128
+    epochs: 80
+    learning_rate: 0.0005
+    weight_decay: 0.0005
+    patience: 12
+    validation_ratio: 0.2
+    num_classes: 3
+    model_path: "models/lstm_tuned_model.pt"
+    scaler_path: "models/lstm_tuned_scaler.pkl"
+    feature_list_path: "models/lstm_tuned_features.json"
+    metrics_path: "models/lstm_tuned_metrics.json"
+    predictions_path: "data/processed/lstm_tuned_predictions.csv"
+    training_curve_path: "figures/lstm_tuned_training_curve.png"
+    confusion_matrix_path: "figures/lstm_tuned_confusion_matrix.png"
     confusion_matrix_path: "figures/lstm_confusion_matrix.png"
