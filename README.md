@@ -116,6 +116,25 @@ python scripts/build_features.py --code 601318
   - 质量检查报告：`data/processed/feature_summary.csv`
   - 检查可视化：`figures/{stock_code}_close_and_ma.png`
 
+## LightGBM 模型训练
+
+在完成数据获取与特征工程后，可以使用预先构建好的大宽表（`data/processed/all_features.csv`）训练传统的树模型 LightGBM 进行预测基线。
+
+**前置条件**：
+运行本脚本之前，必须确保已经成功运行了 `scripts/fetch_data.py` 与 `scripts/build_features.py`。
+
+**运行方式**：
+在项目根目录（`stock/`）执行以下命令：
+```bash
+python scripts/train_lightgbm.py
+```
+
+**说明**：
+- **模型文件**：训练好的模型权重和类别编码器将通过 `joblib` 保存至 `models/` 目录下（如 `lightgbm_model.pkl`）。
+- **指标文件**：包含准确率、F1 分数以及三分类详细报告的指标数据将保存为易于读取的 `models/lightgbm_metrics.json`。
+- **预测结果**：测试集上的每一条预测结果（真实标签、预测标签及各类别概率）将导出至 `data/processed/lightgbm_predictions.csv`，方便后续执行回测或结果分析。
+- **图表展示**：脚本会自动在 `figures/` 目录下生成模型效果的混淆矩阵图（`lightgbm_confusion_matrix.png`）以及 Top 20 特征重要性排序图（`lightgbm_feature_importance.png`）。
+
 ## 运行顺序
 
 1. 完成环境安装后，首先获取数据：

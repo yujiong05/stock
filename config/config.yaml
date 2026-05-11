@@ -47,3 +47,21 @@ label:
 model:
   sequence_length: 30    # LSTM/Transformer序列长度
   save_dir: "models"     # 模型保存路径
+
+models:
+  lightgbm:
+    objective: "multiclass"
+    num_class: 3
+    n_estimators: 300
+    learning_rate: 0.03
+    num_leaves: 31
+    max_depth: -1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    class_weight: "balanced"
+    model_path: "models/lightgbm_model.pkl"
+    feature_importance_path: "figures/lightgbm_feature_importance.png"
+    confusion_matrix_path: "figures/lightgbm_confusion_matrix.png"
+    metrics_path: "models/lightgbm_metrics.json"
+    predictions_path: "data/processed/lightgbm_predictions.csv"
