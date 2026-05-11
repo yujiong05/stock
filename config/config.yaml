@@ -5,11 +5,26 @@ project:
 
 data:
   stock_codes: 
-    - "sh000001" # 上证指数
-    - "sz399001" # 深证成指
+    - "600519" # 贵州茅台
+    - "300750" # 宁德时代
+    - "002594" # 比亚迪
+    - "600036" # 招商银行
+    - "000001" # 平安银行
+    - "300059" # 东方财富
+    - "601318" # 中国平安
+    - "000858" # 五粮液
+    - "000333" # 美的集团
+    - "600030" # 中信证券
   start_date: "20150101"
-  end_date: "20231231"
+  end_date: "" # 留空时自动取当前日期
   train_ratio: 0.8
+  adjust: "qfq"       # 复权方式：qfq(前复权), hfq(后复权), none(不复权)
+  skip_existing: true # 若本地已有数据且非空，是否跳过下载
+
+fetch:
+  retry_times: 3
+  sleep_min: 2
+  sleep_max: 5
 
 features:
   window_length: 20  # 技术指标窗口长度

@@ -69,6 +69,28 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 \`\`\`
 
+## 数据获取
+
+项目已内置基于 AKShare 的数据获取与校验脚本。
+
+**运行方式**：
+在项目根目录（`stock/`）执行以下命令进行全量下载：
+```bash
+python scripts/fetch_data.py
+```
+若需要单独测试或下载单只股票，可以使用 `--code` 参数，例如：
+```bash
+python scripts/fetch_data.py --code 600519
+```
+
+**说明**：
+- **数据源**：脚本调用 AKShare 接口，自动拉取历史日线数据。
+- **存储位置**：数据会经过基础校验（字段检查、去重、按日期排序），并以 `utf-8-sig` 编码保存至 `data/raw/{stock_code}.csv` 目录中。
+- **参数配置**：你可以在 `config/config.yaml` 中修改 `stock_codes` 列表、`start_date` 和 `end_date`（支持留空自动取当前日期）。
+- **下载模式与跳过机制**：支持在配置中修改 `data.adjust` 为 `qfq`、`hfq` 或 `none` 以控制复权；支持开启 `data.skip_existing: true` 以跳过本地已存在的非空数据文件。
+- **网络与重试机制**：脚本内置了失败重试逻辑（默认3次），当遇到 SSL 等网络错误时会自动随机等待并重试。你也可以多运行几次脚本补齐之前失败的股票。每次失败的具体情况将记录在 `logs/fetch_failed_日期.csv` 中。
+- **常见问题**：若连续出现 SSL 错误（`DECRYPTION_FAILED_OR_BAD_RECORD_MAC` 等），通常是网络波动、系统代理或接口被限制。建议关闭/更换代理 VPN，稍后重试，或执行 `pip install -U akshare requests certifi urllib3` 尝试修复本地环境证书问题。
+
 ## 运行顺序
 
 1. 完成环境安装后，在项目根目录（`stock/`）执行：
