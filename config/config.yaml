@@ -27,10 +27,23 @@ fetch:
   sleep_max: 5
 
 features:
+  ma_windows: [5, 10, 20]
+  return_windows: [3, 5, 10]
+  volatility_windows: [5, 10, 20]
+  rsi_window: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
   window_length: 20  # 技术指标窗口长度
 
-model:
+label:
   threshold_down: -0.005 # 下跌阈值 (< -0.5%)
   threshold_up: 0.005    # 上涨阈值 (> 0.5%)
+  class_names:
+    0: "下跌"
+    1: "震荡"
+    2: "上涨"
+
+model:
   sequence_length: 30    # LSTM/Transformer序列长度
   save_dir: "models"     # 模型保存路径

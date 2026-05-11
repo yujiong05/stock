@@ -91,9 +91,34 @@ python scripts/fetch_data.py --code 600519
 - **网络与重试机制**：脚本内置了失败重试逻辑（默认3次），当遇到 SSL 等网络错误时会自动随机等待并重试。你也可以多运行几次脚本补齐之前失败的股票。每次失败的具体情况将记录在 `logs/fetch_failed_日期.csv` 中。
 - **常见问题**：若连续出现 SSL 错误（`DECRYPTION_FAILED_OR_BAD_RECORD_MAC` 等），通常是网络波动、系统代理或接口被限制。建议关闭/更换代理 VPN，稍后重试，或执行 `pip install -U akshare requests certifi urllib3` 尝试修复本地环境证书问题。
 
+## 特征工程
+
+项目包含了完整的数据清洗与技术指标特征生成模块。它会将从 AKShare 获取的原始数据转化为可直接用于 LightGBM 或深度学习模型的三分类标记数据集。
+
+**运行方式**：
+在项目根目录（`stock/`）执行以下命令：
+```bash
+python scripts/build_features.py
+```
+如需只处理单只股票进行测试：
+```bash
+python scripts/build_features.py --code 601318
+```
+
+**说明**：
+- **输入与逻辑**：脚本会自动扫描 `data/raw/` 目录下已存在的股票 CSV 文件。如果之前只有部分股票下载成功，依然可以无缝处理已成功的数据。
+- **特征生成**：自动重命名为英文字段，清理空值，并基于纯 `pandas` 计算丰富的技术指标（如 MA5/10/20、各种周期的收益率与波动率、RSI、MACD 等）。
+- **标签构造**：基于 `config/config.yaml` 自动计算 `next_return` 并赋予 `0（下跌）`、`1（震荡）`、`2（上涨）` 标签。
+- **训练测试划分**：不破坏时间序列，按照 `train_ratio` (默认 0.8) 顺延划分 `train` 和 `test` 数据。
+- **输出产物**：
+  - 各股特征文件：`data/processed/{stock_code}_features.csv`
+  - 汇总大宽表：`data/processed/all_features.csv` (适用于一次性读入训练 LightGBM)
+  - 质量检查报告：`data/processed/feature_summary.csv`
+  - 检查可视化：`figures/{stock_code}_close_and_ma.png`
+
 ## 运行顺序
 
-1. 完成环境安装后，在项目根目录（`stock/`）执行：
+1. 完成环境安装后，首先获取数据：
 \`\`\`bash
 python main.py
 \`\`\`
