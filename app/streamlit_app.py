@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import os
 
+from src.utils.plot_style import setup_chinese_font
+
 # 配置页面
 st.set_page_config(page_title="A股涨幅预测系统", page_icon="📈", layout="wide")
 
@@ -25,12 +27,6 @@ MODEL_FILES = {
         "pred": "data/processed/lstm_predictions.csv",
         "metrics": "models/lstm_metrics.json",
         "cm": "figures/lstm_confusion_matrix.png",
-        "fi": None
-    },
-    "LSTM Tuned": {
-        "pred": "data/processed/lstm_tuned_predictions.csv",
-        "metrics": "models/lstm_tuned_metrics.json",
-        "cm": "figures/lstm_tuned_confusion_matrix.png",
         "fi": None
     },
     "Transformer": {
@@ -66,6 +62,8 @@ def load_json(rel_path):
     return None
 
 def main():
+    used_font = setup_chinese_font()
+    
     st.title("基于机器学习的 A 股下一交易日涨幅区间预测系统")
     st.markdown("""
     **简介说明：**
@@ -75,8 +73,6 @@ def main():
       - **下跌**：next_return < -0.5%
       - **震荡**：-0.5% <= next_return <= 0.5%
       - **上涨**：next_return > 0.5%
-    
-    > ⚠️ **重要提示**：本预测结果仅用于课程机器学习实验展示，不构成任何形式的投资建议。
     """)
 
     features_df = load_features()
@@ -96,11 +92,7 @@ def main():
     show_diagnostics = st.sidebar.checkbox("显示模型诊断详情", value=True)
     
     st.sidebar.markdown("---")
-    st.sidebar.markdown("""
-    **实验免责声明**：
-    此页面展示的是测试集历史回测预测结果，用于评估模型效果。
-    不包含实时交易接口，请勿依此进行实盘交易。
-    """)
+    st.sidebar.markdown(f"*当前图表字体*: `{used_font}`")
 
     # 1. 股票行情展示模块
     st.header(f"📈 股票行情分析: {selected_stock}")
@@ -226,8 +218,6 @@ def main():
     3. **LightGBM 综合表现较稳定**，训练迅速、可解释性强，适合作为本系统默认模型。
     4. LSTM 和 Transformer 虽能建模时序关系，但在当前数据规模和特征条件下，没有显著超越 LightGBM。
     5. 后续可加入大盘指数、行业指数、资金流向、新闻情绪等外部特征改进效果。
-    
-    > **免责声明**：本系统仅用于课程实验，不构成任何实盘投资建议！
     """)
 
 if __name__ == "__main__":

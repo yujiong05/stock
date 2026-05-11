@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from src.utils.logger import get_logger
 from src.utils.config import load_config, get_project_root
+from src.utils.plot_style import setup_chinese_font
 
 logger = get_logger("build_features")
 
@@ -72,6 +73,7 @@ def generate_labels(df: pd.DataFrame, config: dict) -> pd.DataFrame:
     return df
 
 def plot_close_and_ma(df: pd.DataFrame, stock_code: str, save_path: Path, config: dict):
+    setup_chinese_font()
     plt.figure(figsize=(12, 6))
     plt.plot(df['date'], df['close'], label='Close', alpha=0.8)
     

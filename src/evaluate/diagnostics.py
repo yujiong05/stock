@@ -8,6 +8,8 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report
 
 from src.utils.logger import get_logger
 from src.utils.config import load_config, get_project_root
+from src.utils.plot_style import setup_chinese_font
+from src.utils.plot_style import setup_chinese_font
 
 logger = get_logger("diagnostics")
 
@@ -20,6 +22,8 @@ def calculate_metrics(y_true, y_pred):
 def generate_diagnostics():
     root = get_project_root()
     config = load_config()
+    setup_chinese_font()
+    setup_chinese_font()
     
     features_path = root / "data" / "processed" / "all_features.csv"
     if not features_path.exists():
@@ -77,10 +81,9 @@ def generate_diagnostics():
     
     lgb_pred_path = root / "data" / "processed" / "lightgbm_predictions.csv"
     lstm_pred_path = root / "data" / "processed" / "lstm_predictions.csv"
-    lstm_tuned_pred_path = root / "data" / "processed" / "lstm_tuned_predictions.csv"
     transformer_pred_path = root / "data" / "processed" / "transformer_predictions.csv"
     
-    lgb_df, lstm_df, lstm_tuned_df, transformer_df = None, None, None, None
+    lgb_df, lstm_df, transformer_df = None, None, None
     
     if lgb_pred_path.exists():
         lgb_df = pd.read_csv(lgb_pred_path)
@@ -91,11 +94,6 @@ def generate_diagnostics():
         lstm_df = pd.read_csv(lstm_pred_path)
         a, m, w = calculate_metrics(lstm_df['true_label'], lstm_df['pred_label'])
         metrics_records.append({"Model": "LSTM", "Accuracy": a, "Macro F1": m, "Weighted F1": w})
-        
-    if lstm_tuned_pred_path.exists():
-        lstm_tuned_df = pd.read_csv(lstm_tuned_pred_path)
-        a, m, w = calculate_metrics(lstm_tuned_df['true_label'], lstm_tuned_df['pred_label'])
-        metrics_records.append({"Model": "LSTM Tuned", "Accuracy": a, "Macro F1": m, "Weighted F1": w})
         
     if transformer_pred_path.exists():
         transformer_df = pd.read_csv(transformer_pred_path)
@@ -118,7 +116,7 @@ def generate_diagnostics():
     logger.info("分析单股表现...")
     per_stock = []
     
-    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM Tuned", lstm_tuned_df), ("Transformer", transformer_df)]:
+    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("Transformer", transformer_df)]:
         if m_df is not None:
             for stock, group in m_df.groupby('stock_code'):
                 a, m, _ = calculate_metrics(group['true_label'], group['pred_label'])
@@ -131,7 +129,7 @@ def generate_diagnostics():
     logger.info("分析概率置信度与分类细节...")
     diag_json = {}
     
-    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM_Tuned", lstm_tuned_df), ("Transformer", transformer_df)]:
+    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("Transformer", transformer_df)]:
         if m_df is None: continue
         
         m_df['max_prob'] = m_df[['pred_prob_down', 'pred_prob_flat', 'pred_prob_up']].max(axis=1)

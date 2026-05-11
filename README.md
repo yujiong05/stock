@@ -158,7 +158,7 @@ python scripts/train_lstm.py
   - **预测详单**: `data/processed/lstm_predictions.csv`
   - **图表输出**: 在 `figures/` 下保存了训练收敛曲线 (`lstm_training_curve.png`) 和混淆矩阵图 (`lstm_confusion_matrix.png`)。
 
-## 模型诊断与调优版 LSTM
+## 模型诊断与评估
 
 在金融时间序列预测中，约 35% ~ 40% 的三分类准确率属于**正常现象**（远超纯随机猜测由于信噪比极低）。通过执行模型诊断脚本，可以与基线对比，验证模型是否学到了有效信息。
 
@@ -167,15 +167,6 @@ python scripts/train_lstm.py
 python scripts/diagnose_models.py
 ```
 这将在 `models/model_diagnosis.json` 和 `figures/` 中生成详细的置信度分析和对比基线，展示目前 Accuracy 低于 40% 主要是金融数据的极高噪声所致，但模型仍优于盲目猜测。
-
-**运行轻量优化版 LSTM**：
-我们提供了包含随机种子固定、梯度裁剪和自适应学习率调度的 Tuned 优化版：
-```bash
-python scripts/train_lstm_tuned.py
-```
-
-> **重要声明**：
-> 本项目的全部模型结果仅用于大学课程机器学习实验与技术演示。由于股票市场具有高度不可预测性，且未引入宏观经济指标与新闻情绪，**预测结果绝不能作为任何真实的投资建议。**
 
 ## Transformer Encoder 模型训练
 
