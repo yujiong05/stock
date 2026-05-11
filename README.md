@@ -177,6 +177,42 @@ python scripts/train_lstm_tuned.py
 > **重要声明**：
 > 本项目的全部模型结果仅用于大学课程机器学习实验与技术演示。由于股票市场具有高度不可预测性，且未引入宏观经济指标与新闻情绪，**预测结果绝不能作为任何真实的投资建议。**
 
+## Transformer Encoder 模型训练
+
+为了对比探索自注意力机制（Self-Attention）在序列数据上的表现，本项目也构建了轻量级的 Transformer Encoder 模型。
+
+**运行方式**：
+```bash
+python scripts/train_transformer.py
+```
+
+**说明**：
+- **模型结构**：包含了 `PositionalEncoding` 与若干层 `TransformerEncoderLayer`，并通过 Mean Pooling 捕获长程依赖。
+- **配置与输出**：均独立于原 LSTM 配置，避免冲突。评估标准与其他模型完全一致，同样具备 EarlyStopping 和自动 GPU 检测机制。
+
+执行完毕后，你可以再次运行 `python scripts/diagnose_models.py`，Transformer 结果会自动汇入 `model_comparison.csv` 与诊断柱状图中，供横向对比决策。
+
+## Streamlit 展示系统
+
+作为课程设计的最终产出，项目提供了一个基于 **Streamlit** 的可视化 Web 界面。它能交互式地展示数据行情、所有模型的基准指标对比、混淆矩阵、以及各个股票的回测预测概率。
+
+**运行方式**：
+在项目根目录（`stock/`）执行以下命令之一即可启动浏览器查看：
+```bash
+python scripts/run_app.py
+```
+或者
+```bash
+streamlit run app/streamlit_app.py
+```
+
+**说明与展示内容**：
+- **行情分析模块**：通过边栏切换股票，直接浏览其均线走势图与标签跌涨分布。
+- **回测预测面板**：自由切换使用 LightGBM / LSTM / Transformer 等进行结果预演，直观了解“下一交易日”概率情况和置信度警告。
+- **评估详情大盘**：内置对比报表（读取自诊断模块），汇总全部实验结论。
+- **运行前置条件**：请确保至少运行过一种模型的训练脚本与诊断脚本，否则页面会友好地提示缺少对应的回测或数据文件。
+- **安全免责**：应用纯用于历史回测评估与学术演示，严禁直接作为实盘下单依据。
+
 ## 运行顺序
 
 1. 完成环境安装后，首先获取数据：
