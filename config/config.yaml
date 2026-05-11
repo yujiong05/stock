@@ -65,3 +65,23 @@ models:
     confusion_matrix_path: "figures/lightgbm_confusion_matrix.png"
     metrics_path: "models/lightgbm_metrics.json"
     predictions_path: "data/processed/lightgbm_predictions.csv"
+
+  lstm:
+    sequence_length: 30
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.2
+    batch_size: 64
+    epochs: 50
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    patience: 8
+    validation_ratio: 0.2
+    num_classes: 3
+    model_path: "models/lstm_model.pt"
+    scaler_path: "models/lstm_scaler.pkl"
+    feature_list_path: "models/lstm_features.json"
+    metrics_path: "models/lstm_metrics.json"
+    predictions_path: "data/processed/lstm_predictions.csv"
+    training_curve_path: "figures/lstm_training_curve.png"
+    confusion_matrix_path: "figures/lstm_confusion_matrix.png"

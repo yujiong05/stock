@@ -135,6 +135,29 @@ python scripts/train_lightgbm.py
 - **预测结果**：测试集上的每一条预测结果（真实标签、预测标签及各类别概率）将导出至 `data/processed/lightgbm_predictions.csv`，方便后续执行回测或结果分析。
 - **图表展示**：脚本会自动在 `figures/` 目录下生成模型效果的混淆矩阵图（`lightgbm_confusion_matrix.png`）以及 Top 20 特征重要性排序图（`lightgbm_feature_importance.png`）。
 
+## LSTM 模型训练
+
+在提取好特征后，除了传统的树模型外，你还可以训练基于 PyTorch 的 LSTM 深度时间序列模型。
+
+**前置条件**：
+运行本脚本之前，必须确保已经成功运行了特征工程脚本生成了 `all_features.csv`。若无 GPU，则自动回退至 CPU 计算。
+
+**运行方式**：
+在项目根目录（`stock/`）执行以下命令：
+```bash
+python scripts/train_lstm.py
+```
+
+**说明**：
+- **特征标准化**：严格在训练集上 `fit` 并在验证/测试集上 `transform`，以防止未来信息泄漏。标准化器保存于 `models/lstm_scaler.pkl`。
+- **序列切分**：按照配置中的 `sequence_length` (默认 30) 进行滑动窗口切分，构建各股票的时序序列。验证集根据时间自然按 `validation_ratio` 切分。
+- **设备支持**：自动检查并使用 CUDA (NVIDIA GPU)。如果是在本地 RTX 4050 运行，通常能检测到显卡加速；若无则自动使用 CPU。
+- **模型与结果输出**：
+  - **模型权重**: `models/lstm_model.pt`
+  - **评估指标**: `models/lstm_metrics.json`
+  - **预测详单**: `data/processed/lstm_predictions.csv`
+  - **图表输出**: 在 `figures/` 下保存了训练收敛曲线 (`lstm_training_curve.png`) 和混淆矩阵图 (`lstm_confusion_matrix.png`)。
+
 ## 运行顺序
 
 1. 完成环境安装后，首先获取数据：
