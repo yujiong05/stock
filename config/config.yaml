@@ -104,4 +104,26 @@ models:
     predictions_path: "data/processed/lstm_tuned_predictions.csv"
     training_curve_path: "figures/lstm_tuned_training_curve.png"
     confusion_matrix_path: "figures/lstm_tuned_confusion_matrix.png"
-    confusion_matrix_path: "figures/lstm_confusion_matrix.png"
+
+  transformer:
+    sequence_length: 30
+    d_model: 64
+    nhead: 4
+    num_layers: 2
+    dim_feedforward: 128
+    dropout: 0.2
+    batch_size: 128
+    epochs: 80
+    learning_rate: 0.0005
+    weight_decay: 0.0005
+    patience: 12
+    validation_ratio: 0.2
+    num_classes: 3
+    max_grad_norm: 1.0
+    model_path: "models/transformer_model.pt"
+    scaler_path: "models/transformer_scaler.pkl"
+    feature_list_path: "models/transformer_features.json"
+    metrics_path: "models/transformer_metrics.json"
+    predictions_path: "data/processed/transformer_predictions.csv"
+    training_curve_path: "figures/transformer_training_curve.png"
+    confusion_matrix_path: "figures/transformer_confusion_matrix.png"

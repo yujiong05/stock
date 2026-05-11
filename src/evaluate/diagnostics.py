@@ -78,8 +78,9 @@ def generate_diagnostics():
     lgb_pred_path = root / "data" / "processed" / "lightgbm_predictions.csv"
     lstm_pred_path = root / "data" / "processed" / "lstm_predictions.csv"
     lstm_tuned_pred_path = root / "data" / "processed" / "lstm_tuned_predictions.csv"
+    transformer_pred_path = root / "data" / "processed" / "transformer_predictions.csv"
     
-    lgb_df, lstm_df, lstm_tuned_df = None, None, None
+    lgb_df, lstm_df, lstm_tuned_df, transformer_df = None, None, None, None
     
     if lgb_pred_path.exists():
         lgb_df = pd.read_csv(lgb_pred_path)
@@ -95,6 +96,11 @@ def generate_diagnostics():
         lstm_tuned_df = pd.read_csv(lstm_tuned_pred_path)
         a, m, w = calculate_metrics(lstm_tuned_df['true_label'], lstm_tuned_df['pred_label'])
         metrics_records.append({"Model": "LSTM Tuned", "Accuracy": a, "Macro F1": m, "Weighted F1": w})
+        
+    if transformer_pred_path.exists():
+        transformer_df = pd.read_csv(transformer_pred_path)
+        a, m, w = calculate_metrics(transformer_df['true_label'], transformer_df['pred_label'])
+        metrics_records.append({"Model": "Transformer", "Accuracy": a, "Macro F1": m, "Weighted F1": w})
         
     comp_df = pd.DataFrame(metrics_records)
     comp_df.to_csv(root / "data" / "processed" / "model_comparison.csv", index=False)
@@ -112,7 +118,7 @@ def generate_diagnostics():
     logger.info("分析单股表现...")
     per_stock = []
     
-    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM Tuned", lstm_tuned_df)]:
+    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM Tuned", lstm_tuned_df), ("Transformer", transformer_df)]:
         if m_df is not None:
             for stock, group in m_df.groupby('stock_code'):
                 a, m, _ = calculate_metrics(group['true_label'], group['pred_label'])
@@ -125,7 +131,7 @@ def generate_diagnostics():
     logger.info("分析概率置信度与分类细节...")
     diag_json = {}
     
-    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM_Tuned", lstm_tuned_df)]:
+    for name, m_df in [("LightGBM", lgb_df), ("LSTM", lstm_df), ("LSTM_Tuned", lstm_tuned_df), ("Transformer", transformer_df)]:
         if m_df is None: continue
         
         m_df['max_prob'] = m_df[['pred_prob_down', 'pred_prob_flat', 'pred_prob_up']].max(axis=1)
